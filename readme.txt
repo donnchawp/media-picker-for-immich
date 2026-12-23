@@ -2,9 +2,9 @@
 Contributors: donncha
 Tags: immich, media, photos, self-hosted, gallery
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Use photos and videos from your Immich server in WordPress without copying files
 
 == Description ==
 
-Adds an "Immich" tab to the WordPress media picker modal and the Media Library grid view. Search and browse your self-hosted [Immich](https://immich.app/) photo library, then import selected photos directly into WordPress or proxy them without copying files. Compatible with Immich v2.x and v3.x, tested up to v3.3.3.
+Adds an "Immich" tab to the WordPress media picker modal and the Media Library grid view. Search and browse your self-hosted [Immich](https://immich.app/) photo library, then import selected photos directly into WordPress or proxy them without copying files. Compatible with Immich v2.x to v4.x, tested up to v4.0.1.
 
 **Features:**
 
@@ -126,6 +126,14 @@ All communication uses the API key you configure in WordPress. The API key is ne
 Since Immich is self-hosted, the terms of use and privacy practices are determined by whoever operates the Immich server you connect to.
 
 == Changelog ==
+
+= 0.4.0 =
+* Fixed: A fatal error, "Call to undefined function get_current_screen()", on front-end pages that open the media modal, such as page builders like the Divi Visual Builder.
+* Security: Proxied originals no longer leak photo metadata. Anyone viewing a post could edit a proxied image's URL to request the original file and download it with its EXIF data, including GPS location. JPEG originals are now served without EXIF, XMP, IPTC or embedded extra images, keeping orientation and colour profile, and other formats are served as a generated rendition instead of the original file.
+* Improved: Proxied images are served at the size the theme asks for, including named sizes from add_image_size(), using the Immich server's own thumbnail and preview sizes. Previously most sizes were upscaled from the 250px thumbnail. Images in existing posts pick up the right size without being re-inserted.
+* Improved: Proxied images get a srcset, so browsers can load a smaller rendition on small screens.
+* Improved: Tested with WordPress 7.2 and Immich v4.0.1.
+* Fixed: The connection test's scope icons keep their own colours.
 
 = 0.3.0 =
 * New: Support for Immich 3. Album Gallery blocks load their photos from the new search API when the server doesn't include them in the album response, and video durations display correctly.
